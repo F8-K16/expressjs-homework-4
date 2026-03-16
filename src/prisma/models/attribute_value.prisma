@@ -1,0 +1,14 @@
+
+model AttributeValue {
+  id          Int      @id @default(autoincrement())
+  attributeId Int
+  value       String
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime? @updatedAt
+
+  attribute   Attribute @relation(fields: [attributeId], references: [id])
+  productAttributeValues ProductAttributeValue[]
+
+  @@map("attribute_values")
+}
